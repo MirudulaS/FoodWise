@@ -6,6 +6,14 @@ FoodWise helps canteens, hostels and restaurants reduce avoidable food waste. It
 
 FoodWise uses transparent, rule-based calculations rather than machine learning. It helps users understand what is happening to their food inventory and make better preparation decisions.
 
+## Live Application
+
+**Live Application:** https://foodwise-app.vercel.app/
+
+**GitHub Repository:** https://github.com/MirudulaS/FoodWise
+
+**Project Demonstration Video:** [Watch FoodWise Demo](https://drive.google.com/file/d/12Feyt7max_QnaJ0D27JNX9VuH4nacESo/view?usp=sharing)
+
 ## How FoodWise Works
 
 1. Add ingredients with quantities, costs and expiry dates.
@@ -29,29 +37,33 @@ FoodWise uses transparent, rule-based calculations rather than machine learning.
 
 ![FoodWise Stock and Alerts](docs/screenshots/stock-alerts.png)
 
+### Food Records
+
+![FoodWise Food Records](docs/screenshots/records.png)
+
 ### Demand Estimation
 
 ![FoodWise Demand Estimation](docs/screenshots/estimation.png)
 
 ## Features
 
-- **Authentication** – User registration and login, bcrypt password hashing, JWT authentication and protected routes.
-- **Inventory Management** – Add, edit and delete ingredients, manage categories and units, track expiry dates and view inventory summaries.
-- **Expiry Tracking** – Identify fresh, expiring and expired inventory batches.
-- **Daily Food Records** – Record prepared, consumed, discarded, donated and repurposed quantities with meal slots and quantity validation.
-- **Demand Estimation** – Estimate demand using historical consumption records for the same weekday, with a fallback to recent records when history is limited.
-- **Overview Dashboard** – View preparation, consumption, waste rate, recent trends, frequently wasted meals and inventory attention items.
-- **Waste Prevention Guidance** – Identify expiry risks, over-preparation and meals with higher waste.
-- **Recipe Management** – Create recipes with ingredient quantities per portion and calculate requirements for planned portions.
-- **FEFO Stock Deduction** – Deduct ingredients from the batch with the earliest expiry date first. Expired batches are excluded from usable stock.
-- **Preparation Validation** – Check required ingredients and available quantities before confirming recipe preparation.
-- **Use-It-Up Recommendations** – Recommend recipes that can use ingredients approaching expiry.
-- **Stock & Alerts** – Configure minimum stock levels, identify low-stock ingredients and view stock movement history.
-- **Action Centre** – Bring expiry risks, low-stock alerts, over-preparation warnings and recipe recommendations together in one place.
-- **Financial Impact** – Separate recorded discarded-food and expired-stock costs from estimated savings and diverted-food values.
-- **Analytics Dashboard** – Display waste trends, financial impact, meal-wise waste, meal-slot data, inventory usage and prevention performance.
-- **Demo Data Seeder** – Generate sample data using `npm run seed`.
-- **Responsive Interface** – A clean interface with consistent visual design, sidebar navigation and a restrained green and warm-neutral colour palette.
+- **Authentication:** User registration and login, bcrypt password hashing, JWT authentication and protected routes.
+- **Inventory Management:** Add, edit and delete ingredients, manage categories and units, track expiry dates and view inventory summaries.
+- **Expiry Tracking:** Identify fresh, expiring and expired inventory batches.
+- **Daily Food Records:** Record prepared, consumed, discarded, donated and repurposed quantities with meal slots and quantity validation.
+- **Demand Estimation:** Estimate demand using historical consumption records for the same weekday, with a fallback to recent records when history is limited.
+- **Overview Dashboard:** View preparation, consumption, waste rate, recent trends, frequently wasted meals and inventory attention items.
+- **Waste Prevention Guidance:** Identify expiry risks, over-preparation and meals with higher waste.
+- **Recipe Management:** Create recipes with ingredient quantities per portion and calculate requirements for planned portions.
+- **FEFO Stock Deduction:** Deduct ingredients from the batch with the earliest expiry date first. Expired batches are excluded from usable stock.
+- **Preparation Validation:** Check required ingredients and available quantities before confirming recipe preparation.
+- **Use-It-Up Recommendations:** Recommend recipes that can use ingredients approaching expiry.
+- **Stock & Alerts:** Configure minimum stock levels, identify low-stock ingredients and view stock movement history.
+- **Action Centre:** Bring expiry risks, low-stock alerts, over-preparation warnings and recipe recommendations together in one place.
+- **Financial Impact:** Separate recorded discarded-food and expired-stock costs from estimated savings and diverted-food values.
+- **Analytics Dashboard:** Display waste trends, financial impact, meal-wise waste, meal-slot data, inventory usage and prevention performance.
+- **Demo Data Seeder:** Generate sample data using `npm run seed`.
+- **Responsive Interface:** A clean interface with consistent visual design, sidebar navigation and a restrained green and warm-neutral colour palette.
 
 ## Tech Stack
 
@@ -63,6 +75,7 @@ FoodWise uses transparent, rule-based calculations rather than machine learning.
 | Authentication | JWT, bcryptjs |
 | Testing | Node.js built-in test runner (`node:test`) |
 | Charts | SVG and CSS |
+| Deployment | Vercel, Render, MongoDB Atlas |
 
 ## Architecture
 
@@ -100,25 +113,25 @@ Controllers handle HTTP requests, validation checks input, services contain busi
 - MongoDB (local installation or a MongoDB connection URI)
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/MirudulaS/FoodWise.git
 cd FoodWise
 ```
 
-### 2. Configure the backend environment
+### 2. Configure the Backend Environment
 
 The environment template is located in the project root. Create the backend environment file inside the `server` directory.
 
-Using PowerShell:
+**Using PowerShell:**
 
 ```powershell
 cd server
 Copy-Item ..\.env.example .env
 ```
 
-Using a Bash terminal:
+**Using a Bash terminal:**
 
 ```bash
 cd server
@@ -137,7 +150,7 @@ JWT_EXPIRES_IN=1d
 
 Replace the MongoDB URI and JWT secret with your own values. Never commit the actual `.env` file.
 
-### 3. Install backend dependencies
+### 3. Install Backend Dependencies
 
 Run from the `server` directory:
 
@@ -145,7 +158,7 @@ Run from the `server` directory:
 npm install
 ```
 
-### 4. Install frontend dependencies
+### 4. Install Frontend Dependencies
 
 Open another terminal from the project root:
 
@@ -159,6 +172,7 @@ npm install
 Open a terminal in the project root, navigate to the `server` directory, and run:
 
 ```bash
+cd server
 npm run seed
 ```
 
@@ -173,15 +187,14 @@ The seed script creates:
 
 **Demo Login Credentials**
 
-| Field    | Value               |
-|----|-----|                     |
-| Email    | `demo@foodwise.app` |
-| Password | `Demo@12345`        |
+| Field | Value |
+|---|---|
+| Email | `demo@foodwise.app` |
+| Password | `Demo@12345` |
 
-**Note:** The seed script deletes and recreates the existing demo user with this email. Run it only when you intend to reset the demo account and its sample data.
+**Note:** The seed script deletes and recreates the existing demo user with this email and replaces its sample data. Run it only when you intend to reset the demo account and its sample data.
 
-
-### 6. Start the application
+### 6. Start the Application
 
 Start the backend from the `server` directory:
 
@@ -201,14 +214,7 @@ Open the frontend URL displayed in the terminal, usually:
 
 ## Testing and Build
 
-### Backend automated tests
-
-Run from the `server` directory:
-
-```bash
-npm test
-```
-### Backend automated tests
+### Backend Automated Tests
 
 Run from the `server` directory:
 
@@ -216,7 +222,7 @@ Run from the `server` directory:
 npm test
 ```
 
-### Frontend production build
+### Frontend Production Build
 
 Run from the `client` directory:
 
@@ -224,7 +230,7 @@ Run from the `client` directory:
 npm run build
 ```
 
-During development, 59 backend automated tests were reported as passing, and the frontend production build completed successfully.
+During development, 59 backend automated tests passed, and the frontend production build completed successfully.
 
 The automated backend tests use mocked database models. Manual integration testing was also performed using the configured MongoDB application.
 
@@ -277,8 +283,8 @@ When preparation is confirmed, inventory is deducted using **FEFO (First Expiry,
 
 Expired batches are excluded from usable inventory.
 
-
 ## Stock Management
+
 ### Alert Rules
 
 - **Expiring Soon:** The Action Centre flags ingredients with expiry dates within the next 3 days.
@@ -286,7 +292,6 @@ Expired batches are excluded from usable inventory.
 - **Low Stock:** An alert appears when usable stock falls below the minimum quantity configured for that ingredient and unit.
 
 Minimum stock thresholds are configurable rather than fixed globally.
-
 
 ## Financial Impact
 
@@ -305,7 +310,6 @@ Financial Impact distinguishes recorded costs from estimates.
 - Potential savings from better preparation planning.
 
 Meals without a matching priced recipe are not included in the valued discarded-food total. The application explains these assumptions so users can interpret the figures correctly.
-
 
 ## API Reference
 
@@ -345,62 +349,6 @@ All application API endpoints use the `/api` prefix. Except for registration and
 | PUT | `/api/records/:id` | Updates a food record |
 | DELETE | `/api/records/:id` | Deletes a food record |
 
-### 5. Recipes API
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/recipes` | Lists recipes |
-| GET | `/api/recipes/recommendations` | Returns recipe recommendations |
-| POST | `/api/recipes` | Creates a recipe |
-| PUT | `/api/recipes/:id` | Updates a recipe |
-| DELETE | `/api/recipes/:id` | Deletes a recipe |
-| POST | `/api/recipes/:id/check` | Checks ingredient availability |
-| POST | `/api/recipes/:id/prepare` | Prepares a recipe and deducts inventory using FEFO |
-
-### 6. Dashboard and Analytics API
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/dashboard/overview` | Returns dashboard overview data |
-| GET | `/api/dashboard/ledger` | Returns financial ledger data |
-| GET | `/api/dashboard/analytics` | Returns analytics data |
-| GET | `/api/dashboard/actions` | Returns action centre recommendations |
-
-### 7. Stock Management API
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/stock/movements` | Lists stock movement history |
-| GET | `/api/stock/alerts` | Returns stock alerts |
-| GET | `/api/stock/thresholds` | Lists minimum-stock thresholds |
-| PUT | `/api/stock/thresholds` | Creates or updates a stock threshold |
-| DELETE | `/api/stock/thresholds/:id` | Removes a stock threshold |
-
-
-### Authentication
-
-- `POST /api/auth/register` – Register a user.
-- `POST /api/auth/login` – Authenticate a user.
-- `GET /api/auth/me` – Retrieve the authenticated user's profile.
-
-Passwords are hashed using bcryptjs. Authentication middleware verifies JWTs and provides the authenticated user ID to protected routes.
-
-### Inventory
-
-- `GET /api/inventory` – List inventory.
-- `POST /api/inventory` – Add an inventory item.
-- `PUT /api/inventory/:id` – Update an inventory item.
-- `DELETE /api/inventory/:id` – Delete an inventory item.
-- `GET /api/inventory/summary` – Retrieve inventory summaries.
-
-### Daily Records
-
-- `GET /api/records` – Retrieve food records.
-- `POST /api/records` – Create a food record.
-- `PUT /api/records/:id` – Update a food record.
-- `DELETE /api/records/:id` – Delete a food record.
-- `POST /api/records/estimate` – Estimate demand.
-
 Daily records support:
 
 - `mealName`
@@ -425,31 +373,36 @@ consumedQuantity
 
 Remaining quantity is derived from preparation minus consumption and all recorded leftover classifications.
 
-### Recipes
+### 5. Recipes API
 
-- `GET /api/recipes` – List recipes.
-- `POST /api/recipes` – Create a recipe.
-- `PUT /api/recipes/:id` – Update a recipe.
-- `DELETE /api/recipes/:id` – Delete a recipe.
-- `GET /api/recipes/recommendations` – Retrieve recipe recommendations.
-- `POST /api/recipes/:id/check` – Check ingredient availability.
-- `POST /api/recipes/:id/prepare` – Confirm recipe preparation.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/recipes` | Lists recipes |
+| GET | `/api/recipes/recommendations` | Returns recipe recommendations |
+| POST | `/api/recipes` | Creates a recipe |
+| PUT | `/api/recipes/:id` | Updates a recipe |
+| DELETE | `/api/recipes/:id` | Deletes a recipe |
+| POST | `/api/recipes/:id/check` | Checks ingredient availability |
+| POST | `/api/recipes/:id/prepare` | Prepares a recipe and deducts inventory using FEFO |
 
-### Dashboard and Insights
+### 6. Dashboard and Analytics API
 
-- `GET /api/dashboard/overview` – Retrieve dashboard summaries.
-- `GET /api/dashboard/ledger` – Retrieve financial impact information.
-- `GET /api/dashboard/analytics` – Retrieve analytics data.
-- `GET /api/dashboard/actions` – Retrieve Action Centre recommendations.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dashboard/overview` | Returns dashboard overview data |
+| GET | `/api/dashboard/ledger` | Returns financial ledger data |
+| GET | `/api/dashboard/analytics` | Returns analytics data |
+| GET | `/api/dashboard/actions` | Returns Action Centre recommendations |
 
-### Stock
+### 7. Stock Management API
 
-- `GET /api/stock/movements` – Retrieve stock movement history.
-- `GET /api/stock/alerts` – Retrieve stock alerts.
-- `GET /api/stock/thresholds` – Retrieve minimum stock thresholds.
-- `PUT /api/stock/thresholds` – Configure a minimum stock threshold.
-- `DELETE /api/stock/thresholds/:id` – Remove a threshold.
-
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/stock/movements` | Lists stock movement history |
+| GET | `/api/stock/alerts` | Returns stock alerts |
+| GET | `/api/stock/thresholds` | Lists minimum-stock thresholds |
+| PUT | `/api/stock/thresholds` | Creates or updates a stock threshold |
+| DELETE | `/api/stock/thresholds/:id` | Removes a stock threshold |
 
 ## AI Development Experience – Code0
 
@@ -535,4 +488,4 @@ The styling rule was narrowed to target only the relevant detail text. The updat
 
 ## Repository
 
-GitHub: https://github.com/MirudulaS/FoodWise
+**GitHub:** https://github.com/MirudulaS/FoodWise
