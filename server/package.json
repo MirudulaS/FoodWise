@@ -1,0 +1,21 @@
+{
+  "name": "foodwise-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "check": "node --check src/server.js && node --check src/seed.js && node --check src/app.js && node --check src/config/database.js && node --check src/routes/healthRoutes.js && node --check src/modules/auth/models/User.js && node --check src/modules/auth/authValidation.js && node --check src/modules/auth/authService.js && node --check src/modules/auth/authController.js && node --check src/modules/auth/authRoutes.js && node --check src/modules/auth/auth.test.js && node --check src/modules/inventory/models/InventoryItem.js && node --check src/modules/inventory/inventoryValidation.js && node --check src/modules/inventory/inventoryController.js && node --check src/modules/inventory/inventoryRoutes.js && node --check src/modules/inventory/inventory.test.js && node --check src/modules/records/models/DailyFoodRecord.js && node --check src/modules/records/dailyFoodRecordValidation.js && node --check src/modules/records/dailyFoodRecordService.js && node --check src/modules/records/demandEstimationService.js && node --check src/modules/records/recordsController.js && node --check src/modules/records/recordsRoutes.js && node --check src/modules/records/records.test.js && node --check src/modules/dashboard/dashboardService.js && node --check src/modules/dashboard/dashboardController.js && node --check src/modules/dashboard/dashboardRoutes.js && node --check src/modules/dashboard/dashboard.test.js && node --check src/modules/recipes/models/Recipe.js && node --check src/modules/recipes/recipeValidation.js && node --check src/modules/recipes/recipeService.js && node --check src/modules/recipes/recipesController.js && node --check src/modules/recipes/recipesRoutes.js && node --check src/modules/recipes/recipes.test.js && node --check src/modules/stock/models/StockMovement.js && node --check src/modules/stock/models/StockThreshold.js && node --check src/modules/stock/stockLog.js && node --check src/modules/stock/stockService.js && node --check src/modules/stock/stockController.js && node --check src/modules/stock/stockRoutes.js && node --check src/modules/dashboard/ledgerService.js && node --check src/modules/dashboard/analyticsService.js && node --check src/modules/dashboard/actionService.js && node --check src/modules/dashboard/insights.test.js && node --check src/middleware/requireAuth.js && node --check src/middleware/errorHandler.js && node --input-type=module -e \"import app from './src/app.js'; const server=app.listen(0, async () => { const { port }=server.address(); const response=await fetch('http://127.0.0.1:' + port + '/api/health'); const body=await response.json(); if (!response.ok || body.status !== 'ok') process.exitCode=1; console.log(response.status, JSON.stringify(body)); server.close(); });\"",
+    "test": "node --test src/modules/auth/auth.test.js src/modules/inventory/inventory.test.js src/modules/records/records.test.js src/modules/dashboard/dashboard.test.js src/modules/recipes/recipes.test.js src/modules/dashboard/insights.test.js",
+    "seed": "node src/seed.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4"
+  }
+}

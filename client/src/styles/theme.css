@@ -1,0 +1,93 @@
+/*
+  FoodWise premium theme (loaded last, overrides base tokens).
+  One brand hue (deep green) on warm ivory. A muted terracotta is reserved
+  strictly for "needs attention" states so it never competes with the brand.
+*/
+:root {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --color-bg: #f6f3ec;
+  --color-surface: #fffdf9;
+  --color-surface-soft: #faf7f0;
+  --color-text: #15251d;
+  --color-text-secondary: #53625a;
+  --color-text-muted: #84908a;
+  --color-primary: #1c5240;
+  --color-primary-hover: #164030;
+  --color-primary-soft: #e3f0e8;
+  --color-border: #e9e3d5;
+  --color-border-strong: #d8d0bc;
+  --color-warning: #9a4a31;
+  --color-warning-soft: #f6e4db;
+  --color-danger: #9a4a31;
+  --color-danger-soft: #fbf2ed;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 2px rgba(21, 37, 29, 0.04), 0 14px 34px rgba(21, 37, 29, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(21, 37, 29, 0.05), 0 20px 44px rgba(21, 37, 29, 0.1);
+  font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+}
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid rgba(47, 130, 97, 0.28); }
+
+/* Headings get the serif display face */
+h1, h2, .brand-mark { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; }
+h1 { color: var(--color-primary); }
+
+/* App shell: dark-green sidebar + content */
+.authenticated-app { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; align-items: start; }
+.authenticated-app > :not(.app-navigation) { min-width: 0; animation: fw-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.app-navigation {
+  position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 6px;
+  padding: 30px 18px 22px; border: 0; color: #d7e8de;
+  background: radial-gradient(420px 320px at 0% 0%, rgba(91, 162, 130, 0.3), transparent 65%), linear-gradient(180deg, #0f2e22, #081a13);
+}
+.app-brand { display: flex; align-items: center; gap: 12px; padding: 0 10px 28px; border: 0; background: none; color: #fff; font-family: var(--font-display); font-size: 22px; cursor: pointer; }
+.app-brand-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(145deg, #5ba282, #236a50); color: #fff; font-weight: 600; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3); }
+.app-nav-links { display: grid; gap: 4px; }
+.app-nav-link { height: 46px; padding: 0 16px; border: 0; border-radius: 13px; background: none; color: rgba(215, 232, 222, 0.78); text-align: left; font-weight: 500; cursor: pointer; transition: background 0.18s, color 0.18s; }
+.app-nav-link:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.app-nav-link.active { background: linear-gradient(90deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.04)); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09); }
+.app-account { margin-top: auto; display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.06); font-size: 14px; color: #fff; }
+.app-signout { border: 1px solid rgba(255, 255, 255, 0.25); background: none; color: #d7e8de; border-radius: 10px; padding: 8px; cursor: pointer; }
+.app-signout:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Cards, buttons, tables */
+.summary-card, .inventory-panel, .records-panel { border-radius: var(--radius-lg); box-shadow: var(--shadow-card); background: var(--color-surface); }
+.summary-card:hover, .inventory-panel:hover, .records-panel:hover { box-shadow: var(--shadow-card-hover); }
+.button-primary, .inventory-button-primary, .records-button {
+  background: linear-gradient(180deg, #236a50, #1c5240); color: #fff; border: 0; border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(28, 82, 64, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18); transition: transform 0.15s, box-shadow 0.15s;
+}
+.button-primary:hover, .inventory-button-primary:hover, .records-button:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(28, 82, 64, 0.34); }
+input, select { border-radius: 12px; background: var(--color-surface-soft); }
+th { letter-spacing: 0.08em; text-transform: uppercase; font-size: 11.5px; }
+.records-eyebrow, .inventory-eyebrow, .auth-eyebrow { letter-spacing: 0.16em; text-transform: uppercase; font-size: 11.5px; font-weight: 600; color: #2f8261; }
+
+/* Sign-in page */
+.auth-page { background: radial-gradient(900px 520px at 12% 8%, rgba(91, 162, 130, 0.35), transparent 60%), radial-gradient(700px 480px at 95% 95%, rgba(47, 130, 97, 0.2), transparent 60%), linear-gradient(160deg, #0f2e22, #081a13); }
+.auth-card { border-radius: 26px; box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); }
+.brand-icon { background: linear-gradient(145deg, #2f8261, #164030); }
+
+@keyframes fw-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Mobile: sidebar becomes a top bar */
+@media (max-width: 900px) {
+  .authenticated-app { grid-template-columns: 1fr; }
+  .app-navigation { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 14px 16px; gap: 10px; }
+  .app-brand { padding: 0; font-size: 19px; }
+  .app-nav-links { display: flex; overflow-x: auto; flex: 1 1 100%; order: 3; }
+  .app-nav-link { height: 38px; white-space: nowrap; }
+  .app-account { margin: 0 0 0 auto; grid-auto-flow: column; align-items: center; padding: 6px 10px; }
+}
+
+/* Icons */
+.app-nav-link { display: flex; align-items: center; gap: 12px; }
+.app-nav-link svg { flex: 0 0 auto; opacity: 0.85; }
+.app-nav-link.active svg { color: #93c3ac; opacity: 1; }
+.summary-card-icon { width: 46px; height: 46px; flex-basis: 46px; border-radius: 14px; }
+.summary-card-icon svg { display: block; }
+.summary-card-icon { align-self: flex-start; margin: 0; box-shadow: inset 0 0 0 1px rgba(28, 82, 64, 0.1); }
+.summary-icon-primary, .summary-icon-neutral { background: linear-gradient(145deg, #e3f0e8, #c3dfd0); color: #1c5240; }
+.summary-icon-danger { background: linear-gradient(145deg, #fbf2ed, #f1d5c8); color: #9a4a31; box-shadow: inset 0 0 0 1px rgba(154, 74, 49, 0.14); }
+.summary-icon-warning { background: linear-gradient(145deg, #fbf2ed, #f1d5c8); color: #9a4a31; box-shadow: inset 0 0 0 1px rgba(154, 74, 49, 0.14); }
