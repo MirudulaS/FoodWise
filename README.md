@@ -457,22 +457,59 @@ Remaining quantity is derived from preparation minus consumption and all recorde
 
 ## AI Development Experience – Code0
 
-Code0 was used throughout development through plan-and-approve tasks. It supported project scaffolding, feature implementation, UI development, validation, testing and debugging.
+I used the Code0 VS Code extension during the development of FoodWise to assist with application understanding, feature implementation, frontend development, debugging and testing.
+
+Code0 helped me work through different parts of the MERN application. I reviewed the suggested changes, verified the implementation and tested the application workflows to ensure the features worked as expected.
 
 ### Development Activities and Independent Verification
 
-1. **Project Foundation and Authentication** – Used Code0 to establish the React, Vite and Express application structure and implement registration, login and JWT-based authentication. Independently tested registration, login and protected application access.
+#### 1. User Authentication
 
-2. **Inventory and Stock Management** – Used Code0 to implement inventory operations, expiry tracking, stock thresholds and movement history. Manually tested adding, editing and deleting inventory, low-stock alerts and expired-stock handling.
+- **Task:** Implemented user authentication for the FoodWise application.
+- **Code0 Assistance:** Used Code0 to assist with authentication-related frontend and backend implementation.
+- **Independent Verification:** Reviewed the authentication workflow and manually tested user registration and login.
+- **Final Outcome:** Implemented an authentication workflow that allows registered users to access the application.
 
-3. **Daily Records and Demand Estimation** – Used Code0 to implement food preparation records, waste classification and historical demand estimation. Tested record creation, quantity validation and demand calculations using application data.
+#### 2. Inventory Management
 
-4. **Recipes and Food-Waste Prevention** – Used Code0 to implement recipe-based preparation, FEFO stock deduction and expiry-priority recommendations. Manually checked recipe preparation, stock deduction and Action Centre recommendations.
+- **Task:** Developed the inventory management functionality.
+- **Code0 Assistance:** Used Code0 to assist with inventory features and integration between the React frontend, Express APIs and MongoDB.
+- **Independent Verification:** Manually tested inventory operations and checked whether changes were correctly reflected in the application.
+- **Final Outcome:** Implemented functionality to manage food ingredients and track their quantities, prices and expiry dates.
 
-5. **Dashboard, Analytics and Financial Impact** – Used Code0 to implement dashboard summaries, analytics charts, financial calculations and reporting views. Checked displayed metrics against recorded application data.
+#### 3. Daily Records and Demand Estimation
 
+- **Task:** Implemented daily food records and demand estimation.
+- **Code0 Assistance:** Used Code0 to assist with the daily records workflow and historical-data-based demand estimation.
+- **Independent Verification:** Reviewed the calculation logic and manually tested the relevant workflows using food record data.
+- **Final Outcome:** Enabled users to record food preparation, consumption and wastage, and estimate future demand using a rule-based approach.
 
-### Independent Verification and Debugging
+#### 4. Analytics Section
+
+- **Task:** Developed the FoodWise analytics functionality.
+- **Code0 Assistance:** Used Code0 to assist with analytics implementation and data handling.
+- **Independent Verification:** Reviewed the calculations and checked whether the displayed analytics were consistent with the underlying application data.
+- **Final Outcome:** Added analytics functionality to help users understand food management activities and waste-related information.
+
+#### 5. Frontend UI Redesign
+
+- **Task:** Redesigned the existing React/Vite frontend.
+- **Code0 Assistance:** Used Code0 to improve dashboard visuals, SVG icons, responsive layouts and the presentation of inventory, records and estimation pages.
+- **Independent Verification:** Checked the redesigned frontend in the browser and tested existing application workflows to ensure authentication, API integration and core functionality were preserved.
+- **Final Outcome:** Improved the application's visual consistency, usability and responsive presentation while preserving its existing functionality.
+
+### Independent Testing and Verification
+
+I independently verified the implementation rather than relying only on Code0-generated changes.
+
+- **Manual Testing:** Personally tested the major application workflows through the browser, including user registration, login, inventory management, recipe management, daily food records, demand estimation, analytics and financial impact.
+- **Functional Verification:** Checked whether user actions produced the expected results and whether data was correctly displayed and updated in the application.
+- **Automated Testing:** Ran the backend automated test suite to check application functionality and identify potential issues. During development, 59 backend automated tests passed.
+- **Code Review:** Reviewed the implementation and verified that authentication, API integration, calculations and core application functionality were preserved.
+
+I used Code0 as a development assistant while taking responsibility for reviewing, testing and verifying the final implementation.
+
+### Debugging Example
 
 During UI verification, a broad CSS selector was affecting icon elements inside dashboard summary cards. This caused icons to appear grey, become misaligned and receive unwanted spacing.
 
