@@ -1,18 +1,17 @@
 # FoodWise – Food Waste Prediction and Prevention Platform
 
+**Live Application:** https://foodwise-app.vercel.app/
+
+**GitHub Repository:** https://github.com/MirudulaS/FoodWise
+
+**Project Demonstration Video:** [Watch FoodWise Demo](https://drive.google.com/file/d/12Feyt7max_QnaJ0D27JNX9VuH4nacESo/view?usp=sharing)
+
 > A little more mindful, every day.
 
 FoodWise helps canteens, hostels and restaurants reduce avoidable food waste. It provides expiry-aware inventory management, daily food records, historical demand estimation, recipe-based stock management, financial impact tracking and practical waste-prevention recommendations.
 
 FoodWise uses transparent, rule-based calculations rather than machine learning. It helps users understand what is happening to their food inventory and make better preparation decisions.
 
-## Live Application
-
-**Live Application:** https://foodwise-app.vercel.app/
-
-**GitHub Repository:** https://github.com/MirudulaS/FoodWise
-
-**Project Demonstration Video:** [Watch FoodWise Demo](https://drive.google.com/file/d/12Feyt7max_QnaJ0D27JNX9VuH4nacESo/view?usp=sharing)
 
 ## How FoodWise Works
 
