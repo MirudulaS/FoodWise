@@ -29,10 +29,6 @@ FoodWise uses transparent, rule-based calculations rather than machine learning.
 
 ![FoodWise Stock and Alerts](docs/screenshots/stock-alerts.png)
 
-### Food Records
-
-![FoodWise Food Records](docs/screenshots/records.png)
-
 ### Demand Estimation
 
 ![FoodWise Demand Estimation](docs/screenshots/estimation.png)
